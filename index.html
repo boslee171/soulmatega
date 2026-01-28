@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html>
+
+<head><meta name="robots" content="index, follow">
+<style>
+    .background-container-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999998;display:flex;align-items:center;justify-content:center}
+    .modal-img-custom{width:90%;max-width:550px;border-radius:10px}
+    @media(max-width:768px){.desktop-only{display:none}}
+    @media(min-width:769px){.mobile-only{display:none}}
+    html, body { opacity: 1 !important; visibility: visible !important; display: block !important; }
+</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
+    integrity="sha512-b2QcS5SsA8tZodcDtGRELiGv5SaKSk1vDHDaQRda0htPYWZ6046lr3kJ5bAAQdpV2mmA/4v0wQF9MyU6/pDIAg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=EB+Garamond:wght@400..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://soulgazedrawing.com/assets/css/font-sizing.css">
+  <link rel="stylesheet" href="https://soulgazedrawing.com/assets/css/margin.css">
+  <link rel="stylesheet" href="https://soulgazedrawing.com/assets/css/padding.css">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="https://soulgazedrawing.com/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://soulgazedrawing.com/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://soulgazedrawing.com/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="https://soulgazedrawing.com/assets/images/favicon/site.webmanifest">
+
+  
+  <style>
+    /* RESET */
+    body {
+      background: #220729;
+    }
+
+    /* TYPOGRAPHY */
+    .lato-regular {
+      font-family: "Lato", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .lato-bold {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    .playfair-display-regular {
+      font-family: "Playfair Display", serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .playfair-display-medium {
+      font-family: "Playfair Display", serif;
+      font-optical-sizing: auto;
+      font-weight: 500;
+      font-style: normal;
+    }
+
+    .playfair-display-bold {
+      font-family: "Playfair Display", serif;
+      font-optical-sizing: auto;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    .eb-garamond-regular {
+      font-family: "EB Garamond", serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .eb-garamond-medium {
+      font-family: "EB Garamond", serif;
+      font-optical-sizing: auto;
+      font-weight: 500;
+      font-style: normal;
+    }
+
+    .eb-garamond-bold {
+      font-family: "EB Garamond", serif;
+      font-optical-sizing: auto;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    /* TEXT */
+    p {
+      font-family: "Lato", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 20px;
+      color: #FFFFFF;
+      line-height: 40px;
+      /* 133.333% */
+      letter-spacing: 1.5px;
+    }
+
+    /* TEXT COLOR */
+    .text-yellow {
+      color: #FFD600;
+    }
+
+    .text-red {
+      color: #CC0000;
+    }
+
+    /* COLOR PALLETE */
+    .color-1 {
+      color: #3D0043;
+    }
+
+    .color-2 {
+      color: #C800B4;
+    }
+
+    .color-3 {
+      color: #AE039D;
+    }
+
+    .color-4 {
+      color: #970688;
+    }
+
+    .color-5 {
+      color: #7C0387;
+    }
+
+    .color-6 {
+      color: #4B0052;
+    }
+
+    .color-7 {
+      color: #2D0031;
+    }
+
+    /* PRIMARY BACKGROUND */
+    .background-1 {
+      background: #3D0043;
+    }
+
+    .background-2 {
+      background: #C800B4;
+    }
+
+    .background-3 {
+      background: #AE039D;
+    }
+
+    .background-4 {
+      background: #970688;
+    }
+
+    .background-5 {
+      background: #7C0387;
+    }
+
+    .background-6 {
+      background: #4B0052;
+    }
+
+    .background-7 {
+      background: #2D0031;
+    }
+
+    /* COLOR GRADIENT */
+    .gradient-1 {
+      background: radial-gradient(68.61% 68.61% at 50% 50%, #4B0152 0%, #210828 100%);
+    }
+
+    /* COMPONENT */
+    .box-1 {
+      border-radius: 15px;
+      border: 2px solid #FFD600;
+      background: #D641C7;
+      /* margin: 45px 12em 0; */
+      width: fit-content;
+    }
+
+    .box-2 {
+      border: 7px dashed #7C0387;
+      background: #FFE3FC;
+      /* margin: 55px 2em 0; */
+      width: fit-content;
+    }
+
+    .box-3 {
+      text-align: center;
+      border-radius: 45px;
+      border: 5px solid #D641C7;
+    }
+
+    .box-3 .thumb {
+      border-radius: 25px;
+      background: linear-gradient(180deg, #A802B8 0%, #7C0387 100%);
+    }
+
+    .box-4 {
+      border: 7px solid #FFD238;
+      border-radius: 15px;
+      /* padding: 5em 11em 3em 11em; */
+      padding: 4em;
+    }
+
+    .box-4 p {
+      line-height: 45px;
+      /* 150% */
+      margin-bottom: 1.5em;
+    }
+
+    .box-9 {
+      border-radius: 25px;
+      border: 7px solid #7C0387;
+      padding: 40px;
+    }
+
+    .box-9.image {
+      padding: 141px 40px;
+    }
+
+    .btn-1 {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 35px;
+      color: #ffffff;
+      border-radius: 20px;
+      border: 0px;
+      background: linear-gradient(90deg, #D641C7 0%, #7C0387 100%);
+      box-shadow: 0px 5px 15px 0px rgba(255, 214, 0, 0.30);
+      padding: 25px 50px;
+    }
+
+    .btn-1:hover {
+      background: linear-gradient(90deg, #7C0387 0%, #D641C7 100%);
+    }
+
+    .btn-1 .today_date {
+      font-size: 30px;
+    }
+
+    .btn-2 {
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #FF0000;
+      border: 4px solid #FFFFFF;
+      background-color: #FFD238;
+    }
+
+    /* PULSE */
+    .pulse {
+      animation: pulse 1s infinite ease-in-out alternate;
+    }
+
+    @keyframes pulse {
+      from {
+        transform: scale(0.9);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .arrow-down {
+      width: 100px;
+    }
+
+    .w-60 {
+      width: 60%;
+    }
+
+    #footer a {
+      color: white;
+      text-decoration: none;
+      transition: .7s;
+    }
+
+    #footer a:hover {
+      color: #D641C7;
+    }
+
+    /* ACCORDION */
+    .accordion-item {
+      background: transparent;
+      border: 0;
+      margin: 1em 0;
+    }
+
+    .accordion-button {
+      border-radius: 15px;
+      background: linear-gradient(90deg, #7C0387 0%, #4B0052 100%);
+      color: #FFF;
+      font-family: "Playfair Display";
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 45px;
+      /* 150% */
+    }
+
+    .accordion-button::after {
+      background-image: url(assets/images/arrow-down-blue.png);
+      background-size: 2rem;
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .accordion-button:not(.collapsed)::after {
+      background-image: url(assets/images/arrow-down-blue.png);
+      transform: 180deg;
+    }
+
+    .accordion-item:first-of-type .accordion-button,
+    .accordion-item:last-of-type .accordion-button.collapsed {
+      border-radius: 15px;
+    }
+
+    .accordion-button:not(.collapsed) {
+      color: #FFF;
+      box-shadow: none;
+    }
+
+    .ms-10 {
+      margin-left: 10em;
+    }
+
+    .double-chevron {
+      width: 65px;
+      border: 1px solid white;
+      padding: 10px;
+    }
+
+    img.guarantee {
+      width: 75%;
+    }
+
+    #header img {
+      width: 200px;
+    }
+
+
+    /* SECTION */
+    #section-1 {
+      background: url(assets/images/section-1-bg-min.png), radial-gradient(68.61% 68.61% at 50% 50%, #4B0152 0%, #210828 100%);
+      background-size: cover;
+      background-position: bottom center;
+    }
+
+    #section-2 {
+      background: radial-gradient(50.05% 50% at 50% 50%, #4B0152 0%, #1E0825 100%);
+    }
+
+    #section-3 {
+      background: radial-gradient(50% 50% at 50% 50%, #4B0152 0%, #210828 100%);
+    }
+
+    #section-4 {
+      background: radial-gradient(50% 50% at 50% 50%, #4B0152 0%, #210828 100%);
+    }
+
+    #section-5 {
+      background: radial-gradient(50% 50% at 50% 50%, #4B0152 0%, #210828 100%);
+    }
+
+    #section-6 {
+      background: radial-gradient(50% 50% at 50% 50%, #4B0152 0%, #210828 100%);
+    }
+
+    #floating {
+      position: fixed;
+      width: 100%;
+      z-index: 99999;
+    }
+
+    #header {
+      background: linear-gradient(0deg, #66076f 0%, #c435b5 100%);
+
+    }
+
+    #footer {
+      background: #4A0E4E;
+    }
+
+    /* LOADER */
+    #loader {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto;
+      border: 0;
+      border-radius: 50%;
+      border-top: 5px solid #FFEB3B;
+      -webkit-animation: spin 2s linear infinite;
+      animation: spin 2s linear infinite;
+    }
+
+    @keyframes spin {
+
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ONLINE INDICATOR */
+    .online-box {
+      width: fit-content;
+      border: 2px solid #eee;
+      border-radius: 50px;
+      padding: 20px;
+    }
+
+    .online-indicator {
+      width: 25px;
+      height: 25px;
+      margin-right: 10px;
+      background-color: #0fcc45;
+      border-radius: 50%;
+    }
+
+    .offline-indicator {
+      width: 25px;
+      height: 25px;
+      margin-right: 10px;
+      background-color: #565656;
+      border-radius: 50%;
+    }
+
+    .notification .hstack {
+      position: relative;
+      padding: 10px;
+    }
+
+    .notification .hstack:before {
+      content: " ";
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+      top: -1px;
+      right: 40;
+      z-index: -1;
+
+      background: #770f7c;
+
+      transform-origin: bottom right;
+      -ms-transform: skew(30deg, 0deg);
+      -webkit-transform: skew(30deg, 0deg);
+      transform: skew(30deg, 0deg);
+    }
+
+    .notification .hstack:after {
+      content: " ";
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 100%;
+      top: -1px;
+      left: 35;
+      z-index: -1;
+
+      background: #770f7c;
+
+      transform-origin: bottom left;
+      -ms-transform: skew(-30deg, 0deg);
+      -webkit-transform: skew(-30deg, 0deg);
+      transform: skew(-30deg, 0deg);
+    }
+
+    span.blink {
+      display: block;
+      width: 25px;
+      height: 25px;
+      background-color: #0fcc45;
+      opacity: 0.7;
+      border-radius: 50%;
+      animation: blink 1s linear infinite;
+    }
+
+    h2.online-text {
+      color: white;
+      font-family: 'Lato', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    @keyframes blink {
+      100% {
+        transform: scale(2, 2);
+        opacity: 0;
+      }
+    }
+
+    /* MODAL */
+    .modal-content {
+      background: radial-gradient(50% 50% at 50% 50%, #4B0152 0%, #210828 100%);
+    }
+
+    .modal label {
+      color: #ffffff;
+    }
+
+    #landing_modal .form-control,
+    #landing_modal .form-select {
+      /* background-color: transparent; */
+      /* color: #FFFFFF; */
+      border: 1px solid #7c7450;
+    }
+
+    #landing_modal input::placeholder {
+      color: rgba(255, 255, 255, 0.376) !important;
+    }
+
+    #landing_modal .btn-1 {
+      font-size: 16px;
+      padding: 10px;
+    }
+
+    #landing_modal .fs-25 {
+      font-size: 20px;
+    }
+
+    .video-bottom-right {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      padding: 10px;
+    }
+
+    #video-bottom-right-close-btn {
+      position: absolute;
+      background: rgb(83, 83, 83);
+      color: white;
+      top: -5px;
+      right: -1px;
+      border-radius: 50%;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .default-btn {
+      background: linear-gradient(90deg, #D641C7 0%, #7C0387 100%);
+    }
+
+    .default-btn:hover {
+      background: linear-gradient(90deg, #7C0387 0%, #D641C7 100%);
+    }
+
+    @-webkit-keyframes rotate {
+      100% {
+        transform: rotate(1turn);
+      }
+    }
+
+    @keyframes rotate {
+      100% {
+        transform: rotate(1turn);
+      }
+    }
+
+    .block-rainbow {
+      z-index: 0;
+      position: relative;
+      background: linear-gradient(0deg, #000, #272727);
+    }
+
+    .block-rainbow:before,
+    .block-rainbow:after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      top: -2px;
+      background: linear-gradient(45deg, #fb0094, #0000ff, #00ff00, #ffff00, #ff0000, #fb0094,
+          #0000ff, #00ff00, #ffff00, #ff0000);
+      background-size: 400%;
+      width: calc(100% + 4px);
+      height: calc(100% + 4px);
+      z-index: -1;
+      animation: steam 20s linear infinite;
+    }
+
+    #section-2 .box-9 p {
+      line-height: normal;
+    }
+
+    u,
+    .text-decoration-underline {
+      text-underline-offset: 5px
+    }
+
+    @keyframes steam {
+      0% {
+        background-position: 0 0;
+      }
+
+      50% {
+        background-position: 400% 0;
+      }
+
+      100% {
+        background-position: 0 0;
+      }
+    }
+
+    .block-rainbow:after {
+      filter: blur(50px);
+    }
+
+    @media only screen and (max-width: 600px) {
+
+      /* TEXT */
+      .fs-57 {
+        font-size: 33px;
+      }
+
+      .fs-40 {
+        font-size: 28px;
+      }
+
+      .fs-45,
+      .fs-35 {
+        font-size: 20px;
+      }
+
+      .fs-30 {
+        font-size: 18px;
+      }
+
+      .fs-25 {
+        font-size: 12px;
+      }
+
+      .fs-27 {
+        font-size: 15px;
+      }
+
+      .fs-16 {
+        font-size: 12px;
+      }
+
+      p {
+        font-size: 18px;
+        line-height: 25px;
+        /* 125% */
+        letter-spacing: 1px;
+      }
+
+      .accordion-body p {
+        font-size: 16px;
+      }
+
+      /* COMPONENT */
+      .btn-1 {
+        font-size: 18px;
+        /* padding: 22px 35px; */
+        padding: 20px;
+      }
+
+      .box-1 {
+        font-size: 20px;
+        margin: 25px 1.5em 0;
+      }
+
+      .box-2 {
+        border: 3px dashed #7C0387;
+        /* margin: 45px 0 10px; */
+        /* padding: .5em 0; */
+      }
+
+      .box-3 {
+        border: 3px solid #D641C7;
+      }
+
+      .box-3 .thumb {
+        width: 75% !important;
+      }
+
+      .fs-27.thumb {
+        font-size: 20px;
+      }
+
+      .box-4 {
+        border: 4px solid #FFD238;
+        padding: 2em 1.3em 1em 1.3em;
+      }
+
+      .box-4 p,
+      li.fs-30 {
+        font-size: 18px;
+        line-height: 25px;
+        /* 125% */
+        letter-spacing: 1px;
+      }
+
+      .box-9 {
+        border: 5px solid #7C0387;
+        padding: 20px 5px;
+      }
+
+      .box-9 .fs-35 {
+        font-size: 16px;
+      }
+
+      .box-9 p {
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .box-9.image {
+        padding: 30px 20px;
+      }
+
+      .box-9.image .w-75 {
+        width: 100% !important;
+      }
+
+      .arrow-down {
+        width: 50px;
+      }
+
+      /* ACCORDION */
+      .accordion-button {
+        font-size: 18px;
+        line-height: 25px;
+        /* 138.889% */
+      }
+
+      /* SPACING */
+      .mt-200,
+      .mt-119 {
+        margin-top: 80px;
+      }
+
+      .mt-167 {
+        margin-top: 100px;
+      }
+
+      .mt-141,
+      .mt-107,
+      .mt-55 {
+        margin-top: 50px;
+      }
+
+      .mt-94 {
+        margin-top: 60px;
+      }
+
+      .mt-90 {
+        margin-top: 10px;
+      }
+
+      .mt-70 {
+        margin-top: 35px;
+      }
+
+      .mb-85 {
+        margin-bottom: 35px;
+      }
+
+      .mb-106,
+      .mb-100,
+      .mb-80,
+      .mb-45 {
+        margin-bottom: 50px;
+      }
+
+      .mb-56 {
+        margin-bottom: 25px;
+      }
+
+      .pt-91 {
+        padding-top: 50px;
+      }
+
+      .pt-79 {
+        padding-top: 35px;
+      }
+
+      .pt-53,
+      .pt-45,
+      .pt-50 {
+        padding-top: 25px;
+      }
+
+      .pb-100,
+      .pb-60 {
+        padding-bottom: 35px;
+      }
+
+      .pb-125 {
+        padding-bottom: 70px;
+      }
+
+      .pb-80,
+      .pb-60,
+      .pb-50,
+      .pb-40 {
+        padding-bottom: 25px;
+      }
+
+      .pb-37 {
+        padding-bottom: 20px;
+      }
+
+      .ms-10 {
+        margin-left: .5em;
+      }
+
+      #header img {
+        width: 150px
+      }
+
+
+      /* INCONSISTENT IMG */
+      h3 img {
+        width: 25px;
+      }
+
+      .col-4 h3.fs-25 {
+        font-size: 16px;
+        margin-left: 10px;
+      }
+
+      .fs-45 .fs-40 {
+        font-size: 25px;
+      }
+
+      p.mt-100 {
+        margin-top: 0;
+      }
+
+      .w-50.guarantee {
+        width: 100% !important;
+      }
+
+      /* NEW */
+      h2.online-text {
+        font-size: 11px;
+      }
+
+      .btn-1 .today_date {
+        font-size: 18px;
+      }
+
+      .double-chevron {
+        width: 35px;
+        border: 1px solid white;
+        padding: 10px;
+      }
+
+      .online-box {
+        padding: 15px;
+      }
+
+      .online-indicator,
+      span.blink {
+        width: 15px;
+        height: 15px;
+      }
+
+      h1.fs-45 {
+        font-size: 26px;
+      }
+
+      .box-2 .fs-20 {
+        font-size: 16px;
+      }
+
+      #offer_1_1_modal .fs-30 {
+        font-size: 20px;
+      }
+
+      #offer_1_1_modal .fs-20 {
+        font-size: 14px;
+      }
+
+      #offer_1_1_modal .btn-2 {
+        font-size: 16px;
+      }
+
+      #confirmation_modal .fs-26 {
+        font-size: 22px;
+      }
+
+      .fs-20.text-decoration-underline {
+        font-size: 18px;
+      }
+
+      .notification .hstack {
+        padding: 5px;
+      }
+
+      .notification .hstack:before {
+        right: 10;
+      }
+
+      .notification .hstack:after {
+        left: 10;
+      }
+
+      .notification .hstack .online-indicator,
+      .notification .hstack .offline-indicator {
+        width: 20px;
+        height: 20px;
+      }
+
+      .notification .hstack .online-indicator .blink {
+        width: 20px;
+        height: 20px;
+      }
+
+      #confirmation_modal_email .btn {
+        width: 100%;
+      }
+    }
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16911419652"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-16911419652');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KVSQ58M');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Meta Pixel Code soulgazedrawing.com -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1073997590573852');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1073997590573852&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <script>
+    window.clickbank = {
+      vendor: "soulmatega"
+    }
+  </script>
+  <script src="https://scripts.clickbank.net/hop.min.js" defer></script>
+
+</head>
+
+<body>
+<div class="background-container-overlay" id="campaignOverlay">
+    <a href="https://hop.clickbank.net/?affiliate=ombotaq&vendor=soulmatega">
+        <img src="https://fluser.vercel.app/brainsongx/cookies_en_desktop.png" class="modal-img-custom desktop-only" alt="Promo">
+        <img src="https://fluser.vercel.app/brainsongx/cookies_en_mobile.png" class="modal-img-custom mobile-only" alt="Promo">
+    </a>
+</div>
+
+<input type="hidden" id="clpmvlvarshid" value="&token1=headline%203&token2=video%204&token3=cta%205&token6=pre-headline%203"/>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVSQ58M" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="floating">
+    <div id="header">
+      <img src="https://soulgazedrawing.com/assets/images/header-img.png" alt="" class="mx-auto d-block pt-2">
+    </div>
+    <div class="notification d-flex justify-content-center">
+      <div class="hstack gap-2">
+        <div class="online-indicator" style="display: none;">
+          <span class="blink"></span>
+        </div>
+        <div class="offline-indicator">
+        </div>
+        <h2 class="online-text">Zora is Away</h2>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div id="section-1" class="pt-70">
+    <div class="container mt-3 mt-md-5">
+      <div class="row">
+        <div class="col-12 text-center mb-56">
+          <!-- <h1 class="fs-45 playfair-display-bold text-yellow">The World's <span class="fs-57">#1</span> Soulmate Sketch Using<br><span class="text-white background-5 rounded px-2">“Soul Gaze”</span> Technique From this<br>Powerful <i>Shaman</i></h1> -->
+          <!-- <h1 class="fs-45 playfair-display-bold text-yellow">Your Soulmate is Closer Than You Think – Let Me Draw Your Soulmate With This Ancient <span class="text-white background-5 rounded px-2">'Soul Gaze'</span> Technique</h1> -->
+          <!-- <h1 class="fs-45 playfair-display-bold text-yellow">I Will Draw Your Perfect Match Using This <br class="d-none d-md-block">Ancient <span class="text-white background-5 rounded px-2">"Soul Gaze"</span> Technique</h1> -->
+          <!-- <h1 class="fs-45 playfair-display-bold text-yellow d-none">I Will Sketch Your <span class="text-white background-5 rounded px-2">Soulmate's</span> <u style="text-underline-offset: 5px;">Face</u> and <br class="d-none d-lg-block">Your <u style="text-underline-offset: 5px;">Destined Meeting Place</u> <br class="d-none d-lg-block">in Less Than 24 Hours</h1> -->
+
+          <!-- <div id="headline-1" style="display: none;">
+            <h2 class="fs-30 playfair-display-bold text-white">"The Drawing Matched Him Exactly!"</h2>
+            <h1 class="fs-45 playfair-display-bold text-yellow">Your <span class="text-white background-5 rounded px-2">Soulmate's</span> Face & Meeting Place <br class="d-none d-lg-block">Revealed in <span class="text-decoration-underline" style="text-underline-offset: 7px;">Less Than 24 Hours</span> Using the <br class="d-none d-lg-block">World’s First Shaman Mirror Technique</h1>
+
+            <div class="box-1 px-4 py-3 mx-auto my-4">
+              <h2 class="fs-30 playfair-display-medium text-white mb-0">Already Reunited 23,438 Successful Soulmates <br class="d-none d-lg-block">in the Past 33 Years <br class="d-md-none">(<span class="text-yellow">99.4%</span> Accuracy Rate)</h2>
+            </div>
+          </div>
+
+          <div id="headline-2" style="display: none;">
+            <h2 class="fs-30 playfair-display-bold text-white">Someone Special Is Waiting For You</h2>
+            <h1 class="fs-45 playfair-display-bold text-yellow">Let Me Sketch Their Face & Location <br class="d-none d-lg-block">Where You’ll Meet in <span class="text-decoration-underline" style="text-underline-offset: 7px;">Less Than 24 Hours</span> <br class="d-none d-lg-block">Using the Ancient Soul Gaze Technique…</h1>
+
+            <div class="box-1 px-4 py-3 mx-auto my-4">
+              <h2 class="fs-30 playfair-display-medium text-white mb-0">World’s First Shamanic Love Ritual with <span class="text-yellow">99.4%</span> Accuracy <br class="d-none d-lg-block">Rate and Over 15,000 Successful Soul Connections</h2>
+            </div>
+          </div>
+
+          <div id="headline-3" style="display: none;">
+            <h2 class="fs-30 playfair-display-bold text-white">Your Perfect Match Is Already Looking For You</h2>
+            <h1 class="fs-45 playfair-display-bold text-yellow">Let Me Draw Their Exact Features and <br class="d-none d-lg-block">Where You'll Meet Each Other in <br class="d-none d-lg-block"><span class="text-decoration-underline" style="text-underline-offset: 7px;">Less Than 24 Hours</span></h1>
+
+            <div class="box-1 px-4 py-3 mx-auto my-4">
+              <h2 class="fs-30 playfair-display-medium text-white mb-0">World’s First Shamanic Love Ritual with <span class="text-yellow">99.4%</span> Accuracy <br class="d-none d-lg-block">Rate and Over 15,000 Successful Soul Connections</h2>
+            </div>
+          </div>
+
+          <div id="headline-4" style="display: none;">
+            <h2 class="fs-30 playfair-display-bold text-white">You’re One Step Away from Seeing the Face of Your Soulmate</h2>
+            <h1 class="fs-45 playfair-display-bold text-yellow">I Can See Your <span class="text-white background-5 rounded px-2">Soulmate</span> Waiting - <br class="d-none d-lg-block">Let Me Reveal <span class="text-decoration-underline" style="text-underline-offset: 7px;">Their Face</span> and Where <br class="d-none d-lg-block">Your <span class="text-decoration-underline" style="text-underline-offset: 7px;">Paths</span> Will Finally Cross</h1>
+
+            <div class="box-1 px-4 py-3 mx-auto my-4">
+              <h2 class="fs-30 playfair-display-medium text-white mb-0">Already Reunited 23,438 Successful Soulmates <br class="d-none d-lg-block">in the Past 33 Years <br class="d-md-none">(<span class="text-yellow">99.4%</span> Accuracy Rate)</h2>
+            </div>
+          </div>
+
+          <div id="headline-5" style="display: none;">
+            <h2 class="fs-30 playfair-display-bold text-white">You’re One Step Away from Seeing the Face of Your Soulmate</h2>
+            <h1 class="fs-45 playfair-display-bold text-yellow">I’ll Dream of Your <span class="text-white background-5 rounded px-2">Soulmate</span> Tonight <br class="d-none d-lg-block">Using My <span class="text-decoration-underline" style="text-underline-offset: 7px;">Shamanic Abilities</span>, Then Sketch <br class="d-none d-lg-block">Their Face and Show <span class="text-decoration-underline" style="text-underline-offset: 7px;">Where</span> You Will <span class="text-decoration-underline" style="text-underline-offset: 7px;">Meet</span> Them</h1>
+
+            <div class="box-1 px-4 py-3 mx-auto my-4">
+              <h2 class="fs-30 playfair-display-medium text-white mb-0">Already Reunited 23,438 Successful Soulmates <br class="d-none d-lg-block">in the Past 33 Years <br class="d-md-none">(<span class="text-yellow">99.4%</span> Accuracy Rate)</h2>
+            </div>
+          </div> -->
+
+          <h2 class="fs-30 playfair-display-bold text-white">"It Looked Like It Was Drawn Just for Me!"</h2> 
+          <div id="headline-3">             <h2 class="fs-30 playfair-display-bold text-white d-none">Your Perfect Match Is Already Looking For You</h2>             <h1 class="fs-45 playfair-display-bold text-yellow">Let Me Draw Their Exact Features and <br class="d-none d-lg-block">Where You'll Meet Each Other in <br class="d-none d-lg-block"><span class="text-decoration-underline" style="text-underline-offset: 7px;">Less Than 24 Hours</span></h1>              <div class="box-1 px-4 py-3 mx-auto my-4">               <h2 class="fs-30 playfair-display-medium text-white mb-0">World’s First Shamanic Love Ritual with <span class="text-yellow">99.4%</span> Accuracy <br class="d-none d-lg-block">Rate and Over 15,000 Successful Soul Connections</h2>             </div>           </div>
+
+          <!-- <div class="box-1 px-4 py-3 mx-auto my-4">
+            <h2 class="fs-30 playfair-display-medium text-white mb-0">The World’s First Shamanic Love Ritual Reveals with <br class="d-none d-md-block"><span class="text-yellow">99.4%</span> Accuracy Where You’ll Meet Your Perfect Match</h2>
+          </div> -->
+
+          <div class="my-4">
+            <div id="vid_672dd347413eaf000c897069" style="position:relative;width:100%;padding: 177.77777777777777% 0 0;"> <img id="thumb_672dd347413eaf000c897069" src="https://images.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/672dd347413eaf000c897069/thumbnail.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"> <div id="backdrop_672dd347413eaf000c897069" style="position:absolute;top:0;width:100%;height:100%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);"></div> </div> <script type="text/javascript" id="scr_672dd347413eaf000c897069"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/672dd347413eaf000c897069/player.js", s.async=!0,document.head.appendChild(s); </script> <style> .elementor-element:has(#smartplayer) { width: 100%; } </style>
+            <!-- <div id="video-1" style="display:none">
+              <div id="vid_66e90023c26816000bd9776d" style="position:relative;width:100%;padding: 177.77777777777777% 0 0;"> <img id="thumb_66e90023c26816000bd9776d" src="https://images.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/66e90023c26816000bd9776d/thumbnail.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"> <div id="backdrop_66e90023c26816000bd9776d" style="position:absolute;top:0;width:100%;height:100%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);"></div> </div> <script type="text/javascript" id="scr_66e90023c26816000bd9776d"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/66e90023c26816000bd9776d/player.js", s.async=!0,document.head.appendChild(s); </script> <style> .elementor-element:has(#smartplayer) { width: 100%; } </style>
+            </div>
+            <div id="video-2" style="display:none">
+              <div id="vid_66e9012bc26816000bd9780e" style="position:relative;width:100%;padding: 177.77777777777777% 0 0;"> <img id="thumb_66e9012bc26816000bd9780e" src="https://images.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/66e9012bc26816000bd9780e/thumbnail.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"> <div id="backdrop_66e9012bc26816000bd9780e" style="position:absolute;top:0;width:100%;height:100%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);"></div> </div> <script type="text/javascript" id="scr_66e9012bc26816000bd9780e"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/66e9012bc26816000bd9780e/player.js", s.async=!0,document.head.appendChild(s); </script> <style> .elementor-element:has(#smartplayer) { width: 100%; } </style>
+            </div>
+            <div id="video-3" style="display:none">
+              <div id="vid_672b1efa073b99000b05721a" style="position:relative;width:100%;padding: 100% 0 0;"> <img id="thumb_672b1efa073b99000b05721a" src="https://images.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/672b1efa073b99000b05721a/thumbnail.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"> <div id="backdrop_672b1efa073b99000b05721a" style="position:absolute;top:0;width:100%;height:100%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);"></div> </div> <script type="text/javascript" id="scr_672b1efa073b99000b05721a"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/672b1efa073b99000b05721a/player.js", s.async=!0,document.head.appendChild(s); </script> <style> .elementor-element:has(#smartplayer) { width: 100%; } </style>
+            </div>
+            <div id="video-4" style="display:none">
+              <div id="vid_672dd347413eaf000c897069" style="position:relative;width:100%;padding: 177.77777777777777% 0 0;"> <img id="thumb_672dd347413eaf000c897069" src="https://images.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/672dd347413eaf000c897069/thumbnail.jpg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"> <div id="backdrop_672dd347413eaf000c897069" style="position:absolute;top:0;width:100%;height:100%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);"></div> </div> <script type="text/javascript" id="scr_672dd347413eaf000c897069"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4c930d94-48f6-4cd6-b6a7-ad0c534f3add/players/672dd347413eaf000c897069/player.js", s.async=!0,document.head.appendChild(s); </script> <style> .elementor-element:has(#smartplayer) { width: 100%; } </style>
+            </div> -->
+          </div>
+
+          <button class="btn-1" data-bs-target="#landing_modal" data-bs-toggle="modal">Take Me to My Soulmate <img
+              src="https://soulgazedrawing.com/assets/images/double-chevron-right-.white.png" class="ms-3 double-chevron"></button>
+          <!-- <button class="btn-1" data-bs-target="#landing_modal" data-bs-toggle="modal"><span class="cta-text"></span> <img src="https://soulgazedrawing.com/assets/images/double-chevron-right-.white.png" class="ms-3 double-chevron"></button> -->
+
+          <div class="box-2 py-1 py-md-0 px-2 px-md-3 mx-auto mt-4 mt-md-5">
+            <div class="hstack gap-2">
+              <h3 class="fs-20 mb-0">
+                <img src="https://soulgazedrawing.com/assets/images/warning-icon.png" alt="">
+                <span class="text-red d-md-none">WARNING</span>
+              </h3>
+              <h3 class="fs-20 mb-0 text-start"><span class="text-red d-none d-md-inline">WARNING :</span> If you don’t
+                meet them at this specific place, everything will <b>FALL APART</b>.</h3>
+            </div>
+          </div>
+
+          <img src="https://soulgazedrawing.com/assets/images/logo-credibilities.png" alt="" class="w-100 bg-white mt-4 mt-md-5">
+
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div id="section-2">
+    <div class="container pt-53 pb-md-5">
+      <div class="row justify-content-center text-center">
+        <h2 class="fs-40 playfair-display-bold text-yellow mb-4 mb-md-5 pb-md-4">Examples of Sketches</h2>
+        <div class="col-6 col-md-5 mb-md-auto gx-0 ps-2 pe-1 px-md-3">
+          <div class="box-9 text-center">
+            <h3 class="fs-30 playfair-display-bold text-yellow mb-lg-3">Soul Gaze <br>Sketch</h3>
+            <p class="mb-0">A personalized sketch<br> of your <span class="text-yellow"><u><b>soulmate</b></u></span>
+            </p>
+          </div>
+        </div>
+        <div class="col-6 col-md-5 gx-0 pe-2 px-md-3">
+          <div class="box-9 text-center">
+            <h3 class="fs-30 playfair-display-bold text-yellow mb-lg-3">Destiny Meeting <br>Forecast</h3>
+            <p class="mb-0">Exact place you’ll <br>meet your <span class="text-yellow"><u><b>soulmate</b></u></span></p>
+          </div>
+        </div>
+        <div class="col-6 col-md-5">
+          <i class="fa-solid fa-caret-down fs-70 color-2"></i>
+        </div>
+        <div class="col-6 col-md-5">
+          <i class="fa-solid fa-caret-down fs-70 color-2"></i>
+        </div>
+        <div class="col-md-10 mt-md-4">
+          <div class="box-9 image text-center py-0" style="border: 0">
+            <img src="https://soulgazedrawing.com/assets/images/sample-sketch-1-min.png" alt="" class="w-100">
+            <img src="https://soulgazedrawing.com/assets/images/sample-sketch-2-min.png" alt="" class="w-100">
+            <img src="https://soulgazedrawing.com/assets/images/sample-sketch-3-min.png" alt="" class="w-100">
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-1 d-block mx-auto my-4 my-md-5" data-bs-target="#landing_modal"
+        data-bs-toggle="modal">Take Me to My Soulmate <img src="https://soulgazedrawing.com/assets/images/double-chevron-right-.white.png"
+          class="ms-3 double-chevron"></button>
+
+    </div>
+  </div>
+
+  <div id="section-3">
+    <div class="container pt-4 pb-40">
+      <div class="row justify-content-evenly">
+        <h2 class="fs-40 playfair-display-bold text-yellow text-center mb-5">I’m Zora and I have Reunited <br><span
+            class="eb-garamond-bold text-white text-decoration-underline">23,978 Soulmates</span> in the Past 33 Years
+        </h2>
+        <div class="col-md-4 mb-4 my-md-auto">
+          <img src="https://soulgazedrawing.com/assets/images/shaman-min.png" alt="" class="w-100 mb-md-4">
+        </div>
+        <div class="col-xl-6 my-auto">
+          <p>I’m a 66-year-old shaman living in Montenegro.</p>
+          <p>I was born with the gift called <span class="fs-30 playfair-display-bold text-yellow fst-italic">"Soul
+              Gaze"</span> that allows me to sense profound love connections that transcend space and time.</p>
+          <p>I use this gift to connect soulmates within weeks by revealing your soulmate’s face and the place where
+            you’ll meet.</p>
+          <p>My mission to reunite soulmates started 33 years ago after failing to meet my soulmate because of his
+            untimely death. I promised to make sure no one experiences my tragic fate.</p>
+          <p>Since then, I was able to reunite over <span class="text-yellow"><b><u>23,978</u></b></span> soulmates with
+            a <span class="text-yellow"><b><u>99.4%</u></b></span> accuracy
+            in the past <span class="text-yellow">33 years</span>.</p>
+          <p>Now, I want to help you.</p>
+          <!-- <p>My name is <u>Zora Vukašin</u>, I’m a 66-year-old shaman living in Montenegro. For years, I used <span class="fs-30 playfair-display-bold text-yellow fst-italic">"Soul Gaze"</span> to communicate with ancestral spirits.</p>
+          <p>In 1991, during the Yugoslavian conflict, I attempted to find my own soulmate using this technique. Instead, I saw a stranger's face - the soulmate of a refugee I'd helped.</p>
+          <p>This accidental discovery revealed my true calling. I realized I could use my gift to reunite soulmates, bringing love and healing to a world torn by strife.</p> -->
+        </div>
+
+        <!-- <p>For over three decades, I've dedicated my life to this purpose, using my <span class="fs-30 playfair-display-bold text-yellow fst-italic">"Soul Gaze"</span> technique to reveal soulmates across time and space.</p>
+        <p>Now, I offer you the chance to experience this profound connection. Through my gift, I can unveil your soulmate's face and set in motion the cosmic forces that will bring you together. </p> -->
+
+        <!-- <h2 class="fs-40 playfair-display-bold text-yellow text-center mt-5 mb-4">If You Want to Beat The Odds and Find Your<br class="d-none d-md-block"> Soulmate At All Costs, I Want to Help You</h2>
+        <div class="box-1 col-11 col-md-12 px-3 py-2 mx-0 text-center">
+          <h2 class="fs-33 playfair-display-medium text-white mb-0">Through <span class="playfair-display-bold fst-italic text-yellow">Soul Gaze Sketch</span>, you’ll get an unmatched personalized <br class="d-none d-md-block">experience to <br class="d-md-none">find your soulmate, which includes:</h2>
+        </div>
+        
+        <img src="https://soulgazedrawing.com/assets/images/section-3-2-new-min.png" alt="" class="w-100 mt-101 d-none d-md-block">
+        <img src="https://soulgazedrawing.com/assets/images/section-3-2-new-mobile-min.png" alt="" class="w-100 mt-50 d-md-none"> -->
+      </div>
+    </div>
+  </div>
+
+  <!-- <div id="section-4">
+    <div class="container pt-3 pt-md-5 pb-90">
+      <div class="row justify-content-center mt-4 mt-md-5">
+        <div class="col-md-12">
+          <h2 class="fs-40 playfair-display-bold text-yellow text-center mb-4">How It Works</h2>
+          <p class="text-center">The <span class="playfair-display-bold fst-italic text-yellow">Soul Gaze Sketch</span> process is simple, yet powerful. In just a few easy steps, <br class="d-none d-md-block">you could be on your way to discovering your soulmate. Here's what you need to do:</p>
+
+          <div class="box-3 position-relative pt-91 pb-37 px-4 mt-100">
+            <div class="position-absolute top-0 start-50 translate-middle fs-27 lato-regular text-white thumb px-1 px-md-5 py-3">
+              1. Click the Button Below
+            </div>
+            <p>You’ll instantly be redirected to a secure page where I’ll ask you a few <span class="text-yellow">questions</span> about you.</p>
+          </div>
+
+          <img src="https://soulgazedrawing.com/assets/images/arrow-down-purple.png" alt="" class="arrow-down d-block mx-auto mt-20 mb-60">
+
+          <div class="box-3 position-relative pt-91 pb-37 px-4">
+            <div class="position-absolute top-0 start-50 translate-middle fs-27 lato-regular text-white thumb px-1 px-md-5 py-3">
+              2. Fill Out Your Details
+            </div>
+            <p>Answer a few simple questions about <span class="text-yellow">yourself</span>. This helps me tune into your unique energy and past life patterns.</p>
+          </div>
+
+          <img src="https://soulgazedrawing.com/assets/images/arrow-down-purple.png" alt="" class="arrow-down d-block mx-auto mt-20 mb-60">
+
+          <div class="box-3 position-relative pt-91 pb-37 px-4">
+            <div class="position-absolute top-0 start-50 translate-middle fs-27 lato-regular text-white thumb px-1 px-md-4 py-3">
+              3. Wait for Your Sketch Reading
+            </div>
+            <p class="mt-3 mt-md-0">I will use my ancient <span class="playfair-display-bold fst-italic text-yellow">"Soul Gaze"</span> technique to connect with your soulmate's essence. I’ll then carefully sketch what I see in the mirror.</p>
+          </div>
+
+          <img src="https://soulgazedrawing.com/assets/images/arrow-down-purple.png" alt="" class="arrow-down d-block mx-auto mt-20 mb-60">
+
+          <div class="box-3 position-relative pt-91 pb-37 px-4">
+            <div class="position-absolute top-0 start-50 translate-middle fs-27 lato-regular text-white thumb px-1 py-3 w-60">
+              4. See What Your Soulmate <br class="d-md-none">Looks Like
+            </div>
+            <p class="mt-3 mt-md-0">Receive a detailed, high-resolution sketch of your soulmate's face. Many people are amazed by how <span class="text-yellow">accurate</span> these sketches turn out to be.</p>
+          </div>
+
+          <img src="https://soulgazedrawing.com/assets/images/arrow-down-purple.png" alt="" class="arrow-down d-block mx-auto mt-20 mb-60">
+
+          <div class="box-3 position-relative pt-91 pb-37 px-4">
+            <div class="position-absolute top-0 start-50 translate-middle fs-27 lato-regular text-white thumb px-1 py-3 w-60">
+              5. Discover Where You'll Most Likely Meet
+            </div>
+            <p class="mt-3 mt-md-0">Along with the sketch, you'll get a <span class="text-yellow">prediction</span> about where and when you might meet your soulmate. This insight has helped many couples find each other in the most <span class="text-yellow">unexpected</span> places.</p>
+          </div>
+
+          <button class="btn-1 mt-107 d-block mx-auto" data-bs-target="#landing_modal" data-bs-toggle="modal">Take Me to My Soulmate <img src="https://soulgazedrawing.com/assets/images/double-chevron-right-.white.png" class="ms-3 double-chevron"></button>
+
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <div id="section-4">
+    <div class="container pb-50">
+      <h2 class="fs-40 playfair-display-bold text-yellow text-center mb-5">Here’s What My Reunited Soulmates<br
+          class="d-none d-md-block"> Have to Say About Soul Gaze...</h2>
+      <div class="row justify-content-evenly pt-md-5">
+        <div class="col-6 col-lg-4 mb-4">
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"The
+            charity gala you drew...I went this year and met him!"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/1-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"100%
+            accurate! Even down to the apron he was wearing!"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/3-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"I
+            visited that are gallery you drew. And there he was..."</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/5-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"Met him
+            at the bookstore you sketched. Exactly like the drawing!"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/8-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"Met him
+            at the farmer's market. Same produce!"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/10-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"Soul
+            gaze sketch true. Yoga retreat. Same pose."</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/12-min.png" alt="" class="w-100 mb-5">
+        </div>
+        <div class="col-6 col-lg-4 mb-4">
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"I met
+            him at the park you sketched"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/2-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"Met him
+            in the Library. Same book."</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/4-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"I met
+            him at the coffee shop, exactly as you drew it!"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/6-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"I went
+            there today and there he was! Just like the sketch!"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/9-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"I
+            attended the cooking class you drew. And there he was!"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/11-min.png" alt="" class="w-100 mb-5">
+
+          <p class="fs-20 text-decoration-underline fst-italic text-center" style="text-underline-offset: 5px;">"We were
+            auditioning for the same role. Instant connection!"</p>
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/new/13-min.png" alt="" class="w-100 mb-5">
+        </div>
+
+      </div>
+      <!-- <div class="row pt-md-4">
+        <div class="col-4 px-1 g-0">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-1-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-1-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/email-1-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-7-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-7-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/email-5-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-4-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-conversation-1-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-1-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-conversation-2-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-5-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-9-min.png" alt="" class="w-100 rounded mb-2">
+        </div>
+        <div class="col-4 px-md-1 g-0">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-2-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/email-2-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-2-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-8-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/email-4-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-5-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-6-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-3-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-3-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-conversation-3-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-4-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-5-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-10-min.png" alt="" class="w-100 rounded mb-2">
+        </div>
+        <div class="col-4 px-1 g-0">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-3-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-9-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/email-3-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-6-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-5-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-4-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/wa-10-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-6-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-conversation-4-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-7-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/fb-conversation-5-min.png" alt="" class="w-100 rounded mb-2">
+          <img src="https://soulgazedrawing.com/assets/images/testimonials/imessage-8-min.png" alt="" class="w-100 rounded mb-2">
+        </div>
+        
+
+        <div class="col-md-12">
+          <button class="btn-1 mt-107 d-block mx-auto" data-bs-target="#landing_modal" data-bs-toggle="modal">Take Me to My Soulmate <img src="https://soulgazedrawing.com/assets/images/double-chevron-right-.white.png" class="ms-3 double-chevron"></button>
+        </div>
+
+      </div> -->
+    </div>
+  </div>
+
+  <div id="section-5">
+    <div class="container pt-27 pb-60">
+      <div class="row justify-content-center">
+        <div class="col-md-5 mb-4">
+          <img src="https://soulgazedrawing.com/assets/images/100-gurantee.png" alt="" class="guarantee d-block mx-auto">
+        </div>
+        <div class="col-md-10">
+          <div class="box-4 text-center">
+            <p>That's right - you have absolutely nothing to lose and everything to gain. I am so confident in my
+              ability to connect you with your true love that I am willing to take all the risk</p>
+            <p>Here's what this means for you:</p>
+            <p style="line-height: normal;"><span class="text-yellow">Peace of mind:</span> Try the <span
+                class="playfair-display-bold fst-italic text-yellow">Soul Gaze Sketch</span> without worry</p>
+            <p style="line-height: normal;"><span class="text-yellow">No pressure:</span> Take your time to let love
+              unfold naturally</p>
+            <p style="line-height: normal;"><span class="text-yellow">Full protection:</span> If it doesn't work out,
+              you get your money back</p>
+            <p>I want you to feel completely comfortable taking this step towards finding your soulmate. With my <span
+                class="text-yellow">30-Day guarantee</span>, you can say yes to love without any financial risk.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-1 d-block mx-auto mt-5" data-bs-target="#landing_modal" data-bs-toggle="modal">Take Me to My Soulmate
+        <img src="https://soulgazedrawing.com/assets/images/double-chevron-right-.white.png" class="ms-3 double-chevron"></button>
+
+    </div>
+  </div>
+
+  <div id="section-6">
+    <div class="container pb-125">
+
+      <div class="online-box mx-auto mt-3 mb-5">
+        <div class="hstack gap-2">
+          <div class="online-indicator" style="display: none;">
+            <span class="blink"></span>
+          </div>
+          <div class="offline-indicator">
+          </div>
+          <h2 class="online-text"><b>Zora is Away</b></h2>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <h2 class="fs-40 playfair-display-bold text-yellow text-center">Frequently Asked Questions</h2>
+
+          <div class="accordion mt-94" id="accordionExample">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                  aria-expanded="true" aria-controls="collapseOne">
+                  Q: What is Soul Gaze?
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: Soul Gaze is a unique service that uses an ancient technique called <span
+                      class="text-yellow">"Soul Gaze"</span> to help you discover and connect with your soulmate. It
+                    combines shamanic practices and psychic artistry to provide you with a visual representation of your
+                    soulmate and guidance on your love journey.</p>
+                  <div class="box-2 px-2 py-2 text-center d-none"
+                    style="background: transparent!important; border: 7px dashed #FFD600">
+                    <p class="mb-0">⚠️ <span class="text-yellow">WARNING</span> Rejecting what is <span
+                        class="text-yellow">revealed</span> may <span class="text-yellow">create
+                        energetic resistance</span>. Once
+                      this <span class="text-yellow"><u>vision</u></span> is shown to you, it becomes part of your
+                      soulmate’s path. The universe does not
+                      offer
+                      such clarity lightly. <span class="text-yellow"><u>Proceed</u></span> only if you are truly <span
+                        class="text-yellow"><u>ready</u></span> to accept what has already
+                      been
+                      aligned
+                      for you.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  Q: What makes Soul Gaze Sketch Different?
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: Soul Gaze uniquely combines ancient shamanic wisdom with modern psychic techniques to reveal
+                    your soulmate. I use <span class="text-yellow">"Soul Gaze Technique"</span> to channel your
+                    soulmate's essence by locating them in your past life. This shamanic approach sets me apart from
+                    other services, offering a deeper, more spiritual connection to your destined partner.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  Q: How does the Soul Gaze technique work?
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: I will enter a <span class="text-yellow">trance state</span> to channel the essence of your
+                    soulmate. I will look at the mirror, see your soulmate in the reflection, and sketch the face of
+                    your perfect match with remarkable accuracy.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                  Q: Is this service available worldwide?
+                </button>
+              </h2>
+              <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: Yes, the entire process is conducted online, making it <span
+                      class="text-yellow">accessible</span> to clients worldwide.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                  Q: How long does the process take?
+                </button>
+              </h2>
+              <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: After completing the Soul Sync questionnaire, your <span class="text-yellow">Soul Gaze
+                      package</span> will be ready within 24 hours.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseFive-1" aria-expanded="false" aria-controls="collapseFive-1">
+                  Q: Why does the Shaman need 24 hours to sketch my soulmate?
+                </button>
+              </h2>
+              <div id="collapseFive-1" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: I need 24 hours because the process of Soul Gaze is <span class="text-yellow">intricate and
+                      energy-intensive</span>. This process requires careful preparation and a gradual descent into
+                    altered consciousness to avoid spiritual shock. The extended timeframe also allows for the
+                    integration of the vision and the creation of the sketch, ensuring that every detail is captured
+                    accurately.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                  Q: How accurate is the soulmate sketch?
+                </button>
+              </h2>
+              <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: While individual experiences may vary, my methods have a reported 99.4% <span
+                      class="text-yellow">success</span> rate.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                  Q: Can this service help me if I'm over 40?
+                </button>
+              </h2>
+              <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: Absolutely! <u>Age is not a barrier to finding true love.</u> My service has helped people of
+                    all ages, including those in their 40s and beyond.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+                  Q: What if I've already met my soulmate in the past?
+                </button>
+              </h2>
+              <div id="collapseEight" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: The <span class="text-yellow">Soul Gaze</span> service can help you identify if someone from
+                    your past is indeed your soulmate, or guide you towards a <u>new connection</u> if that's where your
+                    destiny lies.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine">
+                  Q: Is there a guarantee that I'll meet my soulmate?
+                </button>
+              </h2>
+              <div id="collapseNine" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: While I can't guarantee specific outcomes, my service provides valuable insights and guidance to
+                    help you on your <u>journey to finding true love</u>.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen">
+                  Q: How soon after receiving my sketch might I meet my soulmate?
+                </button>
+              </h2>
+              <div id="collapseTen" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: The timeline can vary for each individual. Some clients, meet their <u>soulmate within
+                      weeks</u>, while for others it may take longer.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseEleven" aria-expanded="false" aria-controls="collapseEleven">
+                  Q: Is this service only for single people?
+                </button>
+              </h2>
+              <div id="collapseEleven" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: While it's primarily designed for those seeking their soulmate, the insights provided can be
+                    valuable for <span class="text-yellow">anyone</span> looking to deepen their understanding of love
+                    and relationships.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseTwelve" aria-expanded="false" aria-controls="collapseTwelve">
+                  Q: How do I get started?
+                </button>
+              </h2>
+              <div id="collapseTwelve" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <p>A: Simply click the <span class="text-yellow">"Reveal My Soulmate"</span> button and follow the
+                    steps to fill out the questionnaires. I'll <u>guide you through</u> the rest of the process.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-1 mt-119 d-block mx-auto" data-bs-target="#landing_modal"
+            data-bs-toggle="modal">Take Me to My Soulmate <img src="https://soulgazedrawing.com/assets/images/double-chevron-right-.white.png"
+              class="ms-3 double-chevron"></button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <div class="container text-center pt-50 pb-50">
+      <div class="clickbank-stuff mb-4">
+        <p class="fs-12 lato-regular text-white mb-0" style="letter-spacing: normal; line-height: normal;">ClickBank is
+          the retailer of products on this site. CLICKBANK® is a registered trademark of Click Sales Inc., a Delaware
+          corporation located at 1444 S. <br class="d-none d-md-block">Entertainment Ave., Suite 410 Boise, ID 83709,
+          USA, and is used with permission. ClickBank's role as retailer does not constitute an endorsement, <br
+            class="d-none d-md-block">approval, or review of these products or any claim, statement, or opinion used in
+          promotion of these products.</p>
+        <p class="fs-12 lato-regular text-white mb-0">--</p>
+        <p class="fs-12 lato-regular text-white mb-4" style="letter-spacing: normal; line-height: normal;">Testimonials,
+          case studies, and examples found on this page are results that have been forwarded to us by users of "SOUL
+          GAZE SKETCH" <br class="d-none d-md-block">products and related products are not intended to represent or
+          guarantee that anyone will achieve the same or similar results.</p>
+
+        <p class="fs-12 lato-regular text-white mb-0" style="letter-spacing: normal; line-height: normal;">For Product
+          Support, please contact the seller: <a href="#" style="color: #D641C7;"><span class="__cf_email__" data-cfemail="cbb8bebbbba4b9bf8bb8a4bea7acaab1aeafb9aabca2a5ace5a8a4a6">[email&#160;protected]</span></a></p>
+        <p class="fs-12 lato-regular text-white mb-0" style="letter-spacing: normal; line-height: normal;">For Order
+          Support, please contact ClickBank <a href="#" style="color: #D641C7;">HERE</a> or
+          1-800-390-6035</p>
+      </div>
+      <p class="fs-25 eb-garamond-regular text-white mb-0" style="line-height: normal;">© <span id="year"></span> SOUL
+        GAZE. All Rights Reserved</p>
+      <p class="fs-16 lato-regular text-white mb-0">
+        <a href="#" target="_blank">Privacy Policy</a> | <a href="#"
+          target="_blank">Terms & Condition</a> | <a href="#" target="_blank">Refund Policy</a> | <a href="#" target="_blank">Contact</a>
+      </p>
+
+    </div>
+  </div>
+  <div id="scroll-to"></div>
+
+  <!-- Landing Page Modal -->
+  <div class="modal fade" id="landing_modal" tabindex="-1" aria-labelledby="landing_modalLabel" aria-hidden="true"
+    data-bs-theme="dark" style="z-index: 999999;">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+        <!-- <div class="modal-header">
+          <h1 class="modal-title fs-5" id="landing_modalLabel">New message</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div> -->
+        <div class="modal-body">
+          <!-- <h2 class="fs-25 playfair-display-bold text-yellow text-center mt-2 mb-3">Please provide a few details so <br class="d-none d-md-block">I can accurately design your <br class="d-none d-md-block"><span  class="text-white text-decoration-underline">Soulmate Profile</span></h2> -->
+          <h2 class="fs-25 playfair-display-bold text-yellow text-center mt-2 mb-3">Just answer a few questions so <br
+              class="d-none d-md-block">I can draw your <span class="text-white">soulmate's face</span> and <br
+              class="d-none d-md-block"><span class="text-white">meeting place</span> accurately</h2>
+          <form id="form-1">
+            <div class="mb-3">
+              <label for="interest_gender" class="col-form-label">Who Are <u style="text-underline-offset: 4px;">You</u>
+                Attracted to?**</label>
+              <div class="highlight">
+                <select class="form-select" aria-label="Default select example" id="interest_gender"
+                  onchange="handle_gender(this);" required>
+                  <option value="">Select who you're attracted to</option>
+                  <option value="Male">I Am Attracted To Men</option>
+                  <option value="Female">I Am Attracted To Women</option>
+                  <option value="Both">I Am Attracted To Both</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="interest_age" class="col-form-label">Which Age Range Do <u
+                  style="text-underline-offset: 4px;">You</u> Fall Into?**</label>
+              <select class="form-select" aria-label="Default select example" id="interest_age" required>
+                <option value="">Select your age range</option>
+                <option value="35">18-24</option>
+                <option value="35">25-34</option>
+                <option value="45">35-44</option>
+                <option value="45">45-54</option>
+                <option value="55">55+</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-select-label mb-2" for="relationship_status">What’s <u
+                  style="text-underline-offset: 4px;">Your</u> Current Relationship Status?**</label>
+              <select class="form-select" aria-label="Default select example" id="relationship_status" required>
+                <option value="">Select your relationship status</option>
+                <option value="Single">Single</option>
+                <option value="In a relationship">In a relationship</option>
+                <option value="Engaged">Engaged</option>
+                <option value="Married">Married</option>
+                <option value="It's complicated">It's complicated</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-select-label mb-2" for="interest_ethnic">Please Choose <u
+                  style="text-underline-offset: 4px;">Your</u> Preferred Ethnic Background**</label>
+              <select class="form-select" aria-label="Default select example" id="interest_ethnic" required>
+                <option value="">Select your preferred ethnicity</option>
+                <option value="African American" class="for-male">African/African American</option>
+                <option value="White">Caucasian/White</option>
+                <option value="East Asians" class="for-male">East Asians</option>
+                <option value="Hispanic" class="for-male">Hispanic/Latino</option>
+                <option value="Middle Eastern" class="for-male">Middle Eastern</option>
+                <option value="Asian Americans">Mixed - Asian Americans</option>
+                <option value="Hispanic and Latino Americans">Mixed - Hispanic/Latino Americans</option>
+                <option value="Middle Eastern Americans">Mixed - Middle Eastern Americans</option>
+                <option value="South Asians" class="for-male">South Asian</option>
+                <option value="Random">Let the universe decide</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="dob" class="form-label"><u style="text-underline-offset: 4px;">Your</u> Date of
+                Birth**</label>
+              <input type="date" class="form-control" id="dob" value="2000-04-10" onchange="handler_dob(event)">
+            </div>
+
+            <div class="mb-3">
+              <label for="gender" class="col-form-label">What's <u style="text-underline-offset: 4px;">Your</u>
+                Gender?**</label>
+              <div class="highlight">
+                <select class="form-select" aria-label="Default select example" id="gender" required>
+                  <option value="">Select your gender</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-select-label mb-2" for="zodiac">What is <u style="text-underline-offset: 4px;">Your</u>
+                Zodiac Sign? <span class="fs-10 text-red fst-italic">*generated by system</span></label>
+              <select class="form-select" aria-label="Default select example" id="zodiac" disabled>
+                <option value="Aries">Aries</option>
+                <option value="Taurus">Taurus</option>
+                <option value="Gemini">Gemini</option>
+                <option value="Cancer">Cancer</option>
+                <option value="Leo">Leo</option>
+                <option value="Virgo">Virgo</option>
+                <option value="Libra">Libra</option>
+                <option value="Scorpio">Scorpio</option>
+                <option value="Sagittarius">Sagittarius</option>
+                <option value="Capricorn">Capricorn</option>
+                <option value="Aquarius">Aquarius</option>
+                <option value="Pisces">Pisces</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="name" class="form-label">What is <u style="text-underline-offset: 4px;">Your</u> First And
+                Last Name?**</label>
+              <input type="text" class="form-control" name="name" id="name" placeholder="Enter your name here..."
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Which Email Can I Send <u
+                  style="text-underline-offset: 4px;">Your</u> Drawing to?**</label>
+              <input type="email" class="form-control" name="email" id="email"
+                placeholder="Enter your email address here..." required>
+            </div>
+
+            <button type="submit" class="btn-1 pulse mt-4 mx-auto px-3 px-md-4 py-3" id="submit_btn"
+              style="display:block">Take Me to My Soulmate <img src="https://soulgazedrawing.com/assets/images/double-chevron-right-.white.png"
+                class="ms-2 double-chevron" style="width: 30px;"></button>
+            <div id="loader" class="loader mx-auto" style="display: none;"></div>
+            <p class="fs-16 text-red text-center mt-3" id="message" style="display: none;line-height: normal;">Something
+              is not right, please contact us!<span class="fs-14"><br><a href="#"><span class="__cf_email__" data-cfemail="8bf8fefbfbe4f9ffcbf8e4fee7eceaf1eeeff9eafce2e5eca5e8e4e6">[email&#160;protected]</span></a></span></p>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Gay/Lesbian -->
+  <div class="modal fade" id="confirmation_modal" tabindex="-1" aria-labelledby="confirmation_modalLabel"
+    aria-hidden="true" data-bs-theme="dark" style="z-index: 999999;">
+    <div class="modal-dialog modal-dialog-centered modal-md">
+      <div class="modal-content">
+        <div class="modal-body">
+          <h2 class="fs-26 playfair-display-bold text-yellow text-center mt-2 mb-3">Are You Attracted to <span
+              class="interest_gender_text text-yellow"></span>?</h2>
+          <p class="fs-18 lato-bold text-white text-center" style="line-height: normal;">Based on the information you
+            provided, we noticed that you're interested in <span class="interest_gender_text text-yellow"></span>.</p>
+          <p class="fs-18 lato-bold text-white text-center" style="line-height: inherit;">Zora can only perform her <u
+              style="text-underline-offset: 5px;"><b>shamanic practices</b></u> and <u
+              style="text-underline-offset: 5px;"><b>psychic artistry</b></u> with <u
+              style="text-underline-offset: 5px;">accurate</u> information. Please <u
+              style="text-underline-offset: 5px;">confirm</u> the <u style="text-underline-offset: 5px;">answers</u> you
+            provided</p>
+
+          <div class="my-4 py-3" style="border: 1px solid red;">
+            <p class="fs-18 playfair-display-bold text-white text-center mb-0">Your Gender is <span
+                class="gender_text text-yellow"></span></p>
+            <p class="fs-18 playfair-display-bold text-white text-center mb-0">You Are Attracted to <span
+                class="interest_gender_text text-yellow"></span></p>
+            <p class="fs-18 playfair-display-bold text-white text-center mb-0">Your Preferred Ethnicity is <span
+                class="interest_ethnic_text text-yellow"></span></p>
+            <p class="fs-18 playfair-display-bold text-white text-center mb-0">Your Name is <span
+                class="name_text text-yellow"></span></p>
+            <p class="fs-18 playfair-display-bold text-white text-center mb-0">Your Email is <span
+                class="email_text text-yellow"></span></p>
+          </div>
+        </div>
+        <div id="loader" class="loader mx-auto mb-4" style="display: none;"></div>
+        <div class="modal-footer text-center border-0" style="display: block;">
+          <button type="button" class="fs-20 btn btn-secondary" data-bs-dismiss="modal"
+            onclick="optinModal.show();return false;">Back</button>
+          <button type="button" class="fs-20 btn btn-primary border-0 default-btn" onclick="optin();return false;">Save
+            & Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for same email -->
+  <div class="modal fade" id="confirmation_modal_email" tabindex="-1" aria-labelledby="confirmation_modalLabel"
+    aria-hidden="true" data-bs-theme="dark" style="z-index: 999999;">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <p class="fs-18 lato-bold text-white text-center">"A Message from Zora"</p>
+          <h2 class="fs-26 playfair-display-bold text-yellow text-center mt-2 mb-3">You have already received your
+            soulmate sketch</h2>
+          <p class="fs-18 lato text-white text-center" style="line-height: normal;">A vision carefully revealed through
+            my sacred shamanic practices.</p>
+          <p class="fs-18 lato text-white text-center" style="line-height: inherit;">If you seek <span
+              class="fw-bold text-decoration-underline" style="text-underline-offset: 5px;">deeper insight</span> into
+            your soulmate connection, I <span class="fw-bold fst-italic">recommend</span> focusing on your <span
+              class="fw-bold fst-italic">existing sketch</span> rather than seeking <span
+              class="fw-bold fst-italic">another vision</span> <i>too soon</i>.</p>
+          <p class="fs-18 lato text-white text-center" style="line-height: inherit;">Trust in the universe’s
+            <b>timing</b> your path to <span class="fw-bold text-decoration-underline"
+              style="text-underline-offset: 5px;">love</span> is unfolding as it should.
+          </p>
+          <p class="fs-18 lato text-white text-center" style="line-height: inherit;">Would you still like to proceed
+            with a new sketch?</p>
+          <p class="fs-14 lato text-white text-center text-decoration-underline mt-5"
+            style="line-height: inherit;text-underline-offset: 5px;">If you enter new preferences for gender, ethnicity,
+            <br class="d-none d-lg-block">or age, this may result in a different sketch
+          </p>
+        </div>
+        <div id="loader" class="loader mx-auto mb-4" style="display: none;"></div>
+        <div class="modal-footer text-center border-0" style="display: block;">
+          <a href="https://soulgazedrawing.com/" id="download-link" style="text-decoration: none;">
+            <button type="button" class="fs-20 btn btn-secondary" data-bs-dismiss="modal">No, I’ll reflect on my current
+              sketch</button>
+          </a>
+          <button type="button" class="fs-20 btn btn-primary border-0 default-btn"
+            onclick="confirm_new_sketch();return false;">Yes, I want a new vision</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Landing Page Auto Popup Offer -->
+  <div class="modal fade" id="offer_1_1_modal" tabindex="-1" aria-labelledby="offer_1_1_modalLabel" aria-hidden="true"
+    data-bs-theme="dark" style="z-index: 999999;">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-md-4">
+          <h2 class="fs-30 playfair-display-bold text-white text-center mb-4"><span
+              class="background-2 px-2 py-1">Congratulations!</span></h2>
+          <h2 class="fs-30 playfair-display-bold text-white text-center">You’re The <span
+              class="fst-italic text-yellow"><span class="fs-40">11</span>th Soulmate<br>Seeker</span> Who Visited My
+            Page</h2>
+
+          <p class="fs-20 lato-bold text-white text-center mb-4">Get Exclusive Bonuses <span class="text-yellow">(Valued
+              at $81.00)</span><br>for Getting <span class="playfair-display-bold fst-italic text-yellow">Soul Gaze
+              Sketch</span> Today</span></p>
+
+          <hr style="border-bottom: 2px solid white;">
+          <img src="https://soulgazedrawing.com/assets/images/sgs-full-packages-min.png" alt="" class="w-100">
+          <img src="https://soulgazedrawing.com/assets/images/landing-offer-desc-1.svg" alt="" class="w-100">
+          <hr style="border-bottom: 2px solid white;" class="mb-4">
+          <img src="https://soulgazedrawing.com/assets/images/landing-offer-desc-2-min.png" alt="" class="w-100">
+          <img src="https://soulgazedrawing.com/assets/images/landing-offer-desc-4.svg" alt="" class="w-100 my-4">
+          <img src="https://soulgazedrawing.com/assets/images/landing-offer-desc-3.svg" alt="" class="w-100">
+
+
+          <button class="btn-2 pulse py-2 w-100 mt-4" data-bs-target="#landing_modal" data-bs-toggle="modal">>>>
+            Take Me to My Soulmate <<<< /button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CPVLAB TRACKING CODE -->
+  <script data-cfasync="false" src="https://soulgazedrawing.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>var clpconfig = { "clroot": "https://cpvlab.soulgazedrawing.com/", "clcsr": "1", };</script>
+  <script src="https://cpvlab.soulgazedrawing.com/landing.js"></script>
+  <script>checkdirect(20, 1)</script>
+  <script type="text/javascript">fbCapiTrack()</script>
+  <!-- END -->
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c4c824f9d7474a2',t:'MTc2OTU2MTU2Ng=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"644d278a6ff54a86921cf4dee54925e1","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+  integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"
+  integrity="sha512-X/YkDZyjTf4wyc2Vy16YGCPHwAY8rZJY+POgokZjQB2mhIRFJCckEGc6YyX9eNsPfn0PzThEuNs+uaomE5CO6A=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+
+  // for cta text personalised
+  const params = new Proxy(new URLSearchParams(window.location.search), {
+    get: (searchParams, prop) => searchParams.get(prop),
+  });
+
+  // name
+  // if ($('.first_name')) {
+  //   const name = params.first_name
+  //   if (name) {
+  //     const split_name = name.replace(/\s{2,}/g, ' ').split(' ')
+
+  //     // check length of the first name
+  //     if (split_name[0].length > 10) {
+  //       if ($(window).width() < 425) {
+  //         $('.btn-1').css('font-size', '15px')
+  //       }
+  //     }
+
+  //     $('.first_name').text(split_name[0] + "’s")
+
+  //   } else {
+  //     $('.first_name').text('My')
+  //   }
+  // }
+
+  // headline
+  if (params.headline == 1) {
+    $('#headline-1').show()
+  } else if (params.headline == 2) {
+    $('#headline-2').show()
+  } else if (params.headline == 3) {
+    $('#headline-3').show()
+  } else if (params.headline == 4) {
+    $('#headline-4').show()
+  } else if (params.headline == 5) {
+    $('#headline-5').show()
+  }
+
+  // // vsl
+  // if (params.video == 1) {
+  //   $('#video-1').show()
+  // } else if (params.video == 2) {
+  //   $('#video-2').show()
+  // } else if (params.video == 3) {
+  //   $('#video-3').show()
+  // } else {
+  //   $('#video-4').show()
+  // }
+
+  // // cta
+  // const cta1 = 'Show Me Their Face Today'
+  // const cta2 = 'Sketch My Soulmate Today'
+  // const cta3 = 'I’m Ready to Meet My Soulmate'
+  // const cta4 = 'Reveal <span class="first_name"></span> Soulmate’s Face'
+  // const cta5 = 'Take Me to My Soulmate'
+  // const cta6 = 'Guide Me to My Soulmate Today'
+
+  // if (params.cta == 1) {
+  //   $('.cta-text').text(cta1)
+  // } else if (params.cta == 2) {
+  //   $('.cta-text').text(cta2)
+
+  // } else if (params.cta == 3) {
+  //   $('.cta-text').text(cta3)
+
+  // } else if (params.cta == 4) {
+  //   $('.cta-text').text(cta4)
+
+  // } else if (params.cta == 5) {
+  //   $('.cta-text').text(cta5)
+
+  // } else if (params.cta == 6) {
+  //   $('.cta-text').text(cta6)
+
+  // }
+
+  var myModal = new bootstrap.Modal(document.getElementById('offer_1_1_modal'), {})
+  var optinModal = new bootstrap.Modal(document.getElementById('landing_modal'), {})
+  var cfmModal = new bootstrap.Modal(document.getElementById('confirmation_modal'), {})
+  var cfmeModal = new bootstrap.Modal(document.getElementById('confirmation_modal_email'), {})
+  var ratio = window.devicePixelRatio || 1;
+  var w = screen.width * ratio;
+  var h = screen.height * ratio;
+  // setTimeout(function() { myModal.toggle(); }, 45000)
+
+  $(window).scroll(function () {
+    // console.log($(document).scrollTop())
+
+    if (w <= 850) {
+      if ($(document).scrollTop() > 6975 && $("#offer_1_1_modal").attr("displayed") !== "true") {
+        myModal.toggle();
+        $("#offer_1_1_modal").attr("displayed", "true");
+      }
+
+      // online notification
+      if ($(document).scrollTop() > 635) {
+        // $(".offline-indicator").hide()
+        // $(".online-indicator").show()
+        // $('.notification .online-text').text('Zora is Online')
+
+        // if($('.video-bottom-right').attr('close') !== 'true') {
+        //   $('.video-bottom-right').fadeIn(1000)
+        // }
+      }
+
+    } else if (w <= 1170) {
+      if ($(document).scrollTop() > 6735 && $("#offer_1_1_modal").attr("displayed") !== "true") {
+        myModal.toggle();
+        $("#offer_1_1_modal").attr("displayed", "true");
+      }
+
+      // online notification
+      if ($(document).scrollTop() > 975) {
+        // $(".offline-indicator").hide()
+        // $(".online-indicator").show()
+        // $('.notification .online-text').text('Zora is Online')
+
+        // if($('.video-bottom-right').attr('close') !== 'true') {
+        //   $('.video-bottom-right').fadeIn(1000)
+        // }
+      }
+
+    } else if (w <= 2048) {
+      if ($(document).scrollTop() > 9672 && $("#offer_1_1_modal").attr("displayed") !== "true") {
+        myModal.toggle();
+        $("#offer_1_1_modal").attr("displayed", "true");
+      }
+
+      // online notification
+      if ($(document).scrollTop() > 975) {
+        // $(".offline-indicator").hide()
+        // $(".online-indicator").show()
+        // $('.notification .online-text').text('Zora is Online')
+
+        // if($('.video-bottom-right').attr('close') !== 'true') {
+        //   $('.video-bottom-right').fadeIn(1000)
+        // }
+      }
+    } else {
+      if ($(document).scrollTop() > 11447 && $("#offer_1_1_modal").attr("displayed") !== "true") {
+        myModal.toggle();
+        $("#offer_1_1_modal").attr("displayed", "true");
+      }
+
+      // online notification
+      if ($(document).scrollTop() > 975) {
+        // $(".offline-indicator").hide()
+        // $(".online-indicator").show()
+        // $('.notification .online-text').text('Zora is Online')
+
+        // if($('.video-bottom-right').attr('close') !== 'true') {
+        //   $('.video-bottom-right').fadeIn(1000)
+        // }
+      }
+    }
+
+  });
+
+  var date = new Date()
+  document.getElementById('year').innerHTML = date.getFullYear()
+
+  const loader = $('.loader')
+  const cfm_modal_footer = $('.modal-footer')
+  const submit_btn = document.getElementById('submit_btn')
+  const text_message = document.getElementById('message')
+  const form = document.getElementById('form-1')
+
+  const gender_array = ['Male', 'Female']
+  const ethnicity = ['Asian Americans', 'Hispanic and Latino Americans', 'Middle Eastern Americans', 'White', 'African American', 'East Asians', 'Hispanic', 'Middle Eastern', 'South Asians']
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    console.log('click');
+    check_order();
+
+  });
+
+  function check_order() {
+
+    $.ajax({
+      url: `https://member.individualogist.com/api/sgd/user/check/${document.getElementById('email').value}`,
+      method: 'get',
+      beforeSend: function () {
+        text_message.style.display = 'none';
+        submit_btn.style.display = 'none';
+        loader.show();
+      },
+      success: function (response) {
+        submit_btn.style.display = 'block';
+        if (response.message == 'true') {
+          $('#download-link').attr('href', `https://soulgazedrawing.com/download/?token=${response.user.token}`)
+          loader.hide();
+          optinModal.hide()
+          cfmeModal.toggle()
+        } else {
+          confirm_new_sketch()
+        }
+      },
+      error: function () {
+        text_message.style.display = 'block';
+        submit_btn.style.display = 'block';
+        loader.hide();
+      }
+    })
+  }
+
+  function confirm_new_sketch() {
+    if (document.getElementById('interest_gender').value == document.getElementById('gender').value) {
+      optinModal.hide()
+      cfmeModal.hide()
+      loader.hide()
+
+      // add highlighting for specific select option
+      $('.highlight').addClass('block-rainbow')
+
+      if ($('#interest_gender').val() == 'Female') {
+        $('.interest_gender_text').text("Women")
+      } else {
+        $('.interest_gender_text').text("Men")
+      }
+      $('.gender_text').text($('#gender').val())
+      $('.interest_ethnic_text').text($('#interest_ethnic').val())
+      $('.name_text').text($('#name').val())
+      $('.email_text').text($('#email').val())
+      cfmModal.toggle()
+    } else {
+      optin()
+    }
+  }
+
+  function optin() {
+    text_message.style.display = 'none';
+    submit_btn.style.display = 'none';
+    cfm_modal_footer.hide();
+    loader.show();
+
+    (async () => {
+      // collect data
+      var sketch_number = 1
+      var interest_age = document.getElementById('interest_age').value
+      var interest_gender = document.getElementById('interest_gender').value
+      var interest_ethnic = document.getElementById('interest_ethnic').value
+      var relationship_status = document.getElementById('relationship_status').value
+      var zodiac = document.getElementById('zodiac').value
+      var dob = document.getElementById('dob').value
+      var gender = document.getElementById('gender').value
+
+      // random gender when it's both
+      if (interest_gender == 'Both') {
+        interest_gender = gender_array[random_number(0, 2)]
+      }
+
+      // random ethnicity when it's random
+      if (interest_ethnic == 'Random') {
+        if (interest_gender == 'Female') {
+          interest_ethnic = ethnicity[random_number(0, 3)]
+        } else {
+          interest_ethnic = ethnicity[random_number(0, 8)]
+        }
+      }
+
+      // random sketch number based on gender and ethnicity
+      if (interest_age == 55) { // additional for 55+ age
+        if (interest_ethnic == 'White') {
+          sketch_number = random_number(1, 8)
+        } else {
+          sketch_number = random_number(1, 5)
+        }
+      } else {
+        if (interest_gender == 'Male') {
+          if (interest_ethnic == 'White') {
+            sketch_number = random_number(1, 15)
+          } else {
+            sketch_number = random_number(1, 3)
+          }
+        } else if (interest_gender == 'Female') {
+          if (interest_ethnic == 'White') {
+            sketch_number = random_number(1, 5)
+          } else if (interest_ethnic == 'Asian Americans') {
+            sketch_number = random_number(1, 3)
+          } else {
+            sketch_number = 1 // other ethnicity only have 1 image
+          }
+        }
+      }
+      // end collection
+
+      const rawResponse = await fetch('https://member.individualogist.com/api/sgd/user/insert', {
+
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          dob: dob,
+          zodiac: zodiac,
+          sketch: sketch_number,
+          interest_age: interest_age,
+          interest_ethnic: interest_ethnic,
+          interest_gender: interest_gender,
+          relationship_status: relationship_status,
+          gender: gender
+        })
+      });
+      const content = await rawResponse.json();
+
+      if (content.message != 'Success') {
+        text_message.style.display = 'block'
+        submit_btn.style.display = 'block'
+        loader.style.display = 'none'
+      } else {
+        var url = window.location.href
+        var prev_params = url.substring(url.lastIndexOf('/') + 1)
+
+        // facebook lead tracking
+        fbq('track', 'Lead');
+
+        window.location.href = `https://cpvlab.soulgazedrawing.com/base3.php${prev_params != '' ? prev_params + '&' : '?'}email=${content.user.email}&name=${content.user.name}&token=${content.user.token}&clvl=-1`
+      }
+
+      // console.log(content);
+    })();
+  }
+
+  function random_number(s, n) {
+    return Math.floor(Math.random() * n) + s;
+  }
+
+  // function to control availability ethnicity for male and female
+  function handle_gender(src) {
+    // var divsToHide = document.getElementsByClassName("for-male"); //divsToHide is an array
+
+    // if (src.value == 'Female') {
+    //   document.getElementById('interest_ethnic').value = 'White'
+    //   for(var i = 0; i < divsToHide.length; i++){
+    //     divsToHide[i].style.display = "none"
+    //   }
+    // } else {
+    //   document.getElementById('interest_ethnic').value = 'African American'
+    //   for(var i = 0; i < divsToHide.length; i++){
+    //     divsToHide[i].style.display = "block"
+    //   }
+    // }
+
+    if (src.value == 'Male') {
+      $('#interest_ethnic').replaceWith(`<select class="form-select" aria-label="Default select example" id="interest_ethnic" required>
+                <option value="">Select your preferred ethnicity</option>
+                <option value="African American" class="for-male">African/African American</option>
+                <option value="White">Caucasian/White</option>
+                <option value="East Asians" class="for-male">East Asians</option>
+                <option value="Hispanic" class="for-male">Hispanic/Latino</option>
+                <option value="Middle Eastern" class="for-male">Middle Eastern</option>
+                <option value="Asian Americans">Mixed - Asian Americans</option>
+                <option value="Hispanic and Latino Americans">Mixed - Hispanic/Latino Americans</option>
+                <option value="Middle Eastern Americans">Mixed - Middle Eastern Americans</option>
+                <option value="South Asians" class="for-male">South Asian</option>
+                <option value="Random">Let the universe decide</option>
+              </select>`)
+    } else if (src.value == 'Female') {
+      $('#interest_ethnic').replaceWith(`<select class="form-select" aria-label="Default select example" id="interest_ethnic" required>
+                  <option value="">Select your preferred ethnicity</option>
+                  <option value="White">Caucasian/White</option>
+                  <option value="Asian Americans">Mixed - Asian Americans</option>
+                  <option value="Hispanic and Latino Americans">Mixed - Hispanic/Latino Americans</option>
+                  <option value="Middle Eastern Americans">Mixed - Middle Eastern Americans</option>
+                  <option value="Random">Let the universe decide</option>
+                </select>`)
+
+      // document.getElementById('interest_ethnic').value = 'White'
+    } else {
+      $('#interest_ethnic').replaceWith(`<select class="form-select" aria-label="Default select example" id="interest_ethnic" required>
+                <option value="">Select your preferred ethnicity</option>
+                <option value="African American" class="for-male">African/African American</option>
+                <option value="White">Caucasian/White</option>
+                <option value="East Asians" class="for-male">East Asians</option>
+                <option value="Hispanic" class="for-male">Hispanic/Latino</option>
+                <option value="Middle Eastern" class="for-male">Middle Eastern</option>
+                <option value="Asian Americans">Mixed - Asian Americans</option>
+                <option value="Hispanic and Latino Americans">Mixed - Hispanic/Latino Americans</option>
+                <option value="Middle Eastern Americans">Mixed - Middle Eastern Americans</option>
+                <option value="South Asians" class="for-male">South Asian</option>
+                <option value="Random">Let the universe decide</option>
+              </select>`)
+
+      // document.getElementById('interest_ethnic').value = 'African American'
+    }
+  }
+
+  // function to get zodiac sign
+  function handler_dob(e) {
+    var date = new Date(e.target.value)
+    const days = [21, 20, 21, 21, 22, 22, 23, 24, 24, 24, 23, 22];
+    const signs = ["Aquarius", "Pisces", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn"];
+
+    let month = date.getMonth();
+    let day = date.getDate();
+
+    if (month == 0 && day <= 20) {
+
+      month = 11;
+    } else if (day < days[month]) {
+
+      month--;
+    };
+
+    // console.log(signs[month])
+    document.getElementById('zodiac').value = signs[month]
+  }
+
+  // order left notification
+  var interval_1 = ''
+  // offline and online switching 90 seconds 
+  setTimeout(function () {
+
+    //top widget
+    $(".offline-indicator").hide()
+    $(".online-indicator").show()
+    $('.notification .online-text').text('Zora is Online')
+
+    // bottom widget
+    $('.online-box .online-text').replaceWith(`<h2 class="online-text"><b>Zora is Online</b> Now and is accepting only <span class="text-red fw-bold text-decoration-underline" id="left-order"></span> orders for today!</h2>`)
+
+    var left_order_elm = document.getElementById('left-order')
+    if (getCookie('left_order') != '') {
+      left_order_elm.innerHTML = getCookie('left_order')
+
+      if (left_order_elm.innerHTML == 3) {
+        interval_1 = setInterval(left_order, 120000) // 2 minutes
+      } else {
+        interval_1 = setInterval(left_order, 40000) // 40 seconds
+      }
+    } else {
+      left_order_elm.innerHTML = 5
+      interval_1 = setInterval(left_order, 30000) // 30 seconds
+    }
+
+  }, 90000)
+
+  function left_order() {
+    var left_order_elm = document.getElementById('left-order')
+    if (left_order_elm.innerHTML > 2) {
+      var left = left_order_elm.innerHTML = left_order_elm.innerHTML - 1
+      setCookie('left_order', left, 1)
+
+      clearInterval(interval_1) // clear to create new one
+
+      if (left_order_elm.innerHTML == 3) {
+        interval_1 = setInterval(left_order, 120000) // 2 minutes
+      } else {
+        interval_1 = setInterval(left_order, 40000) // 40 seconds
+      }
+    }
+  }
+
+  function setCookie(cname, cvalue, exdays) {
+    const d = new Date();
+    d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+    let expires = "expires=" + d.toUTCString();
+    document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+  }
+
+  function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+      let c = ca[i];
+      while (c.charAt(0) == ' ') {
+        c = c.substring(1);
+      }
+      if (c.indexOf(name) == 0) {
+        return c.substring(name.length, c.length);
+      }
+    }
+    return "";
+  }
+
+  function close_video() {
+    $('.video-bottom-right').fadeOut(1000)
+    $('.video-bottom-right').attr('close', 'true')
+  }
+</script>
+
+</html>
